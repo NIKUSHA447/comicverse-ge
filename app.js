@@ -105,29 +105,46 @@
     grid.classList.toggle("hidden", items.length === 0);
   };
 
+  const uploadedSecretWars = {
+    id: "secret-wars-ge",
+    slug: "secret-wars-ge",
+    title: "საიდუმლო ომები",
+    description: "ქართულად ნათარგმნი კომიქსი • 12 გვერდი",
+    genre: "Marvel",
+    cover_path: "https://raw.githubusercontent.com/NIKUSHA447/comicverse-ge/main/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/%E1%83%A7%E1%83%93%E1%83%90.png",
+    created_at: "2026-12-30T00:00:00Z",
+    reader_url: "https://nikusha447.github.io/comicverse-ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/secret%20wars%20comic.html"
+  };
+
   const loadComics = async () => {
-    $("libraryStatus").textContent = "იტვირთება კომიქსები...";
-    const { data, error } = await supabase.from("comics")
-      .select("id, slug, title, description, genre, cover_path, created_at")
-      .eq("is_published", true)
-      .order("created_at", { ascending: false });
-    const uploadedSecretWars = {
-      id: "secret-wars-ge",
-      slug: "secret-wars-ge",
-      title: "საიდუმლო ომები",
-      description: "ქართულად ნათარგმნი კომიქსი • 12 გვერდი",
-      genre: "Marvel",
-      cover_path: "https://raw.githubusercontent.com/NIKUSHA447/comicverse-ge/main/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/%E1%83%A7%E1%83%93%E1%83%90.png",
-      created_at: "2026-12-30T00:00:00Z",
-      reader_url: "https://nikusha447.github.io/comicverse-ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/secret%20wars%20comic.html"
-    };
-    allComics = [uploadedSecretWars, ...(error ? [] : (data || []))];
-    if (error) $("libraryStatus").textContent = "ნაჩვენებია ხელმისაწვდომი კომიქსი. დანარჩენი კოლექცია დროებით ვერ ჩაიტვირთა.";
-    const genres = [...new Set(allComics.map(c => c.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ka"));
+    // Always show repository-hosted comics, even when auth/Supabase is unavailable.
+    allComics = [uploadedSecretWars];
+    const genres = [...new Set(allComics.map(c => c.genre).filter(Boolean))];
     const select = $("genreFilter");
     select.replaceChildren(new Option("ყველა ჟანრი", ""));
     genres.forEach(genre => select.add(new Option(genre, genre)));
     renderComics();
+
+    if (!supabase) {
+      $("libraryStatus").textContent = "ნაჩვენებია საჯარო კომიქსები.";
+      return;
+    }
+
+    const { data, error } = await supabase.from("comics")
+      .select("id, slug, title, description, genre, cover_path, created_at")
+      .eq("is_published", true)
+      .order("created_at", { ascending: false });
+
+    if (!error && data?.length) {
+      const known = new Set(allComics.map(c => c.slug));
+      allComics = [...allComics, ...data.filter(c => !known.has(c.slug))];
+    }
+    const updatedGenres = [...new Set(allComics.map(c => c.genre).filter(Boolean))]
+      .sort((a,b)=>a.localeCompare(b,"ka"));
+    select.replaceChildren(new Option("ყველა ჟანრი", ""));
+    updatedGenres.forEach(genre => select.add(new Option(genre, genre)));
+    renderComics();
+    if (error) $("libraryStatus").textContent = "ნაჩვენებია საჯარო კომიქსები. ანგარიშის სერვერთან კავშირი ვერ შედგა.";
   };
 
   const showSession = (user) => {
@@ -141,6 +158,8 @@
     $("librarySection").classList.remove("hidden");
     $("logoutBtn").classList.add("hidden");
   };
+
+  loadComics();
 
   $("loginTab").addEventListener("click", () => setMode("login"));
   $("signupTab").addEventListener("click", () => setMode("signup"));
