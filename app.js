@@ -7,6 +7,7 @@
     !config.SUPABASE_ANON_KEY.includes("PASTE_");
   let supabase = null;
   let mode = "login";
+  let allComics = [];
 
   const setMessage = (message, success = false) => {
     $("authMessage").textContent = message;
@@ -25,17 +26,97 @@
     if (!/^[\p{L}\p{N}_-]{3,20}$/u.test(name)) {
       throw new Error("სახელი უნდა იყოს 3–20 სიმბოლო და შეიცავდეს მხოლოდ ასოებს, ციფრებს, _ ან -.");
     }
-    const bytes = new TextEncoder().encode(name);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(name));
     const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-    // Supabase Auth uses an internal synthetic address; the player never enters an email.
     return { email: "u-" + hash + "@comicverse-ge.com", username: name };
   };
+
+  const makeCoverUrl = (path) => {
+    if (!path) return "";
+    if (/^https:\/\//i.test(path)) return path;
+    return supabase.storage.from("comic-covers").getPublicUrl(path).data.publicUrl;
+  };
+  const renderComics = () => {
+    const search = $("comicSearch").value.trim().toLocaleLowerCase();
+    const genre = $("genreFilter").value;
+    const sort = $("sortFilter").value;
+    let items = allComics.filter(comic => {
+      const matchesSearch = !search || (comic.title || "").toLocaleLowerCase().includes(search) ||
+        (comic.description || "").toLocaleLowerCase().includes(search);
+      return matchesSearch && (!genre || comic.genre === genre);
+    });
+    items.sort((a, b) => {
+      if (sort === "title") return (a.title || "").localeCompare(b.title || "", "ka");
+      const diff = new Date(a.created_at) - new Date(b.created_at);
+      return sort === "oldest" ? diff : -diff;
+    });
+    const grid = $("comicGrid");
+    grid.replaceChildren();
+    items.forEach(comic => {
+      const card = document.createElement("article");
+      card.className = "comic-card";
+      const cover = document.createElement("div");
+      cover.className = "comic-cover";
+      const url = makeCoverUrl(comic.cover_path);
+      if (url) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = comic.title ? comic.title + " — ყდა" : "კომიქსის ყდა";
+        img.loading = "lazy";
+        img.onerror = () => { img.remove(); cover.classList.add("cover-missing"); cover.textContent = "COMICVERSE"; };
+        cover.append(img);
+      } else {
+        cover.classList.add("cover-missing");
+        cover.textContent = "COMICVERSE";
+      }
+      const info = document.createElement("div");
+      info.className = "comic-info";
+      if (comic.genre) {
+        const tag = document.createElement("span");
+        tag.className = "genre-tag";
+        tag.textContent = comic.genre;
+        info.append(tag);
+      }
+      const title = document.createElement("h3");
+      title.textContent = comic.title || "უსათაურო კომიქსი";
+      const desc = document.createElement("p");
+      desc.textContent = comic.description || "აღწერა ჯერ დამატებული არ არის.";
+      info.append(title, desc);
+      card.append(cover, info);
+      grid.append(card);
+    });
+    $("libraryStatus").textContent = items.length
+      ? `ნაჩვენებია ${items.length} კომიქსი`
+      : (allComics.length ? "შენი ძებნის შესაბამისი კომიქსი ვერ მოიძებნა." : "");
+    $("emptyLibrary").classList.toggle("hidden", allComics.length !== 0);
+    grid.classList.toggle("hidden", items.length === 0);
+  };
+
+  const loadComics = async () => {
+    $("libraryStatus").textContent = "იტვირთება კომიქსები...";
+    const { data, error } = await supabase.from("comics")
+      .select("id, slug, title, description, genre, cover_path, created_at")
+      .eq("is_published", true)
+      .order("created_at", { ascending: false });
+    if (error) {
+      $("libraryStatus").textContent = "კომიქსების ჩატვირთვა ვერ მოხერხდა. სცადე მოგვიანებით.";
+      $("emptyLibrary").classList.add("hidden");
+      return;
+    }
+    allComics = data || [];
+    const genres = [...new Set(allComics.map(c => c.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ka"));
+    const select = $("genreFilter");
+    select.replaceChildren(new Option("ყველა ჟანრი", ""));
+    genres.forEach(genre => select.add(new Option(genre, genre)));
+    renderComics();
+  };
+
   const showSession = (user) => {
     $("authSection").classList.add("hidden");
     $("librarySection").classList.remove("hidden");
     $("logoutBtn").classList.remove("hidden");
     $("userName").textContent = user.user_metadata?.username || "მკითხველი";
+    loadComics();
   };
   const showAuth = () => {
     $("authSection").classList.remove("hidden");
@@ -45,10 +126,14 @@
 
   $("loginTab").addEventListener("click", () => setMode("login"));
   $("signupTab").addEventListener("click", () => setMode("signup"));
+  $("comicSearch").addEventListener("input", renderComics);
+  $("genreFilter").addEventListener("change", renderComics);
+  $("sortFilter").addEventListener("change", renderComics);
+
   $("authForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!configured || !supabase) {
-      setMessage("საიტის მფლობელმა ჯერ Supabase უნდა დააკავშიროს და Email confirmation გამორთოს.");
+      setMessage("საიტის მფლობელმა ჯერ Supabase უნდა დააკავშიროს.");
       return;
     }
     const password = $("password").value;
@@ -60,13 +145,11 @@
       const identity = await usernameToEmail($("username").value);
       if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
-          email: identity.email,
-          password,
-          options: { data: { username: identity.username } }
+          email: identity.email, password, options: { data: { username: identity.username } }
         });
         if (error) throw error;
         if (data.session) showSession(data.user);
-        else setMessage("ანგარიში შეიქმნა. მფლობელმა Supabase-ში Email confirmation უნდა გამორთოს, რომ ელფოსტა არ დაგჭირდეს.");
+        else setMessage("ანგარიში შეიქმნა. ელფოსტის დადასტურება გამორთული უნდა იყოს Supabase-ში.");
       } else {
         const { data, error } = await supabase.auth.signInWithPassword({ email: identity.email, password });
         if (error) throw error;
