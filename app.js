@@ -113,7 +113,7 @@
     genre: "Marvel",
     cover_path: "https://raw.githubusercontent.com/NIKUSHA447/comicverse-ge/main/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/%E1%83%A7%E1%83%93%E1%83%90.png",
     created_at: "2026-12-30T00:00:00Z",
-    reader_url: "https://nikusha447.github.io/comicverse-ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/secret%20wars%20comic.html"
+    reader_url: "https://nikusha447.github.io/comicverse-ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/secret%20wars%20comic.html?v=20261230-2"
   };
 
   const loadComics = async () => {
