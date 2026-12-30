@@ -20,13 +20,14 @@
     <a class="brand" href="#" aria-label="COMICVERSE GE მთავარი"><span class="brand-mark">C</span><span>COMICVERSE <b>GE</b></span></a>
     <div class="top-actions"><span id="connectionLabel" class="connection"><i></i> კავშირის შემოწმება...</span><button id="logoutBtn" class="button button-ghost hidden">გასვლა</button></div>
   </header>
+  <div class="holiday-banner"><span class="holiday-spark">✦</span> საახალწლო სეზონი COMICVERSE GE-ში <span class="holiday-spark">✦</span></div>
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span></span> YOUR COMIC SPACE</div>
-        <h1>შენი კომიქსების<br><em>სამყარო</em> იწყება აქ.</h1>
-        <p class="hero-text">შექმენი შენი ანგარიში მხოლოდ სახელითა და პაროლით. შედი ბიბლიოთეკაში და გააგრძელე კითხვა იქიდან, სადაც შეჩერდი.</p>
-        <div class="hero-points"><span>✦ პირადი პროფილი</span><span>✦ მეგობრებისთვის ანგარიშები</span><span>✦ კომიქსების მკითხველი</span></div>
+        <div class="eyebrow"><span></span> ✨ NEW YEAR • NEW STORIES</div>
+        <h1>ახალი წელი,<br><em>ახალი ისტორიები.</em></h1>
+        <p class="hero-text">აღმოაჩინე კომიქსების სამყარო, იპოვე საყვარელი ისტორიები და გააგრძელე კითხვა იქიდან, სადაც შეჩერდი.</p>
+        <div class="hero-points"><span>❄ საჯარო ბიბლიოთეკა</span><span>✦ პირადი პროფილი</span><span>🎁 ახალი ისტორიები</span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
@@ -34,6 +35,17 @@
         <div class="comic-tile tile-front"><small>COMICVERSE / GE</small><strong>YOUR<br>STORY.</strong><span class="tile-star">✦</span><i>READ • EXPLORE • REPEAT</i></div>
         <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
       </div>
+    </section>
+    <section class="library" id="librarySection">
+      <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>ჩემი ბიბლიოთეკა</h2></div><span id="userName" class="user-pill"></span></div>
+      <div class="library-toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="comicSearch" type="search" placeholder="მოძებნე კომიქსი..." aria-label="მოძებნე კომიქსი"></div>
+        <select id="genreFilter" aria-label="ჟანრის ფილტრი"><option value="">ყველა ჟანრი</option></select>
+        <select id="sortFilter" aria-label="დალაგება"><option value="newest">უახლესი</option><option value="oldest">უძველესი</option><option value="title">სახელით</option></select>
+      </div>
+      <p id="libraryStatus" class="library-status" role="status">იტვირთება ბიბლიოთეკა...</p>
+      <div id="comicGrid" class="comic-grid"></div>
+      <div id="emptyLibrary" class="empty-library hidden"><div class="empty-icon">▤</div><h3>ბიბლიოთეკა ჯერ ცარიელია</h3><p>როგორც კი ადმინისტრატორი კომიქსს გამოაქვეყნებს, აქ გამოჩნდება.</p></div>
     </section>
     <section class="workspace" id="authSection">
       <div class="section-heading"><div><div class="eyebrow">MEMBER ACCESS</div><h2>შედი შენს სამყაროში</h2></div><p>ანგარიშისთვის საჭიროა მხოლოდ სახელი და პაროლი.</p></div>
@@ -50,17 +62,7 @@
         <p class="auth-note">სახელი უნდა იყოს 3–20 სიმბოლო. გამოიყენე ასოები, ციფრები, _ ან -.</p>
       </div>
     </section>
-    <section class="library hidden" id="librarySection">
-      <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>ჩემი ბიბლიოთეკა</h2></div><span id="userName" class="user-pill"></span></div>
-      <div class="library-toolbar">
-        <div class="search-wrap"><span>⌕</span><input id="comicSearch" type="search" placeholder="მოძებნე კომიქსი..." aria-label="მოძებნე კომიქსი"></div>
-        <select id="genreFilter" aria-label="ჟანრის ფილტრი"><option value="">ყველა ჟანრი</option></select>
-        <select id="sortFilter" aria-label="დალაგება"><option value="newest">უახლესი</option><option value="oldest">უძველესი</option><option value="title">სახელით</option></select>
-      </div>
-      <p id="libraryStatus" class="library-status" role="status">იტვირთება ბიბლიოთეკა...</p>
-      <div id="comicGrid" class="comic-grid"></div>
-      <div id="emptyLibrary" class="empty-library hidden"><div class="empty-icon">▤</div><h3>ბიბლიოთეკა ჯერ ცარიელია</h3><p>როგორც კი ადმინისტრატორი კომიქსს გამოაქვეყნებს, აქ გამოჩნდება.</p></div>
-    </section>
+
     <section class="features">
       <article class="feature"><span class="feature-icon">01</span><h3>შენი ანგარიში</h3><p>თითოეულ მკითხველს საკუთარი სახელი და პაროლი ექნება.</p></article>
       <article class="feature"><span class="feature-icon">02</span><h3>მკითხველი</h3><p>შემდეგ დაემატება გვერდების გადაფურცვლა და სრულეკრანიანი კითხვა.</p></article>
