@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="COMICVERSE GE — პირადი კომიქსების ბიბლიოთეკა.">
+  <title>COMICVERSE GE — შენი კომიქსების სამყარო</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="COMICVERSE GE მთავარი"><span class="brand-mark">C</span><span>COMICVERSE <b>GE</b></span></a>
+    <div class="top-actions"><span id="connectionLabel" class="connection"><i></i> კავშირის შემოწმება...</span><button id="logoutBtn" class="button button-ghost hidden">გასვლა</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> YOUR PRIVATE COMIC SPACE</div>
+        <h1>შენი კომიქსების<br><em>სამყარო</em> იწყება აქ.</h1>
+        <p class="hero-text">ერთი ადგილი საყვარელი ისტორიებისთვის. შექმენი ანგარიში, შედი შენს ბიბლიოთეკაში და გააგრძელე კითხვა იქიდან, სადაც შეჩერდი.</p>
+        <div class="hero-points"><span>✦ პირადი პროფილი</span><span>✦ მეგობრებისთვის ანგარიშები</span><span>✦ კომიქსების მკითხველი</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="comic-tile tile-back"><span>ISSUE<br>02</span><b>STORIES<br>NEVER<br>END.</b></div>
+        <div class="comic-tile tile-front"><small>COMICVERSE / GE</small><strong>YOUR<br>STORY.</strong><span class="tile-star">✦</span><i>READ • EXPLORE • REPEAT</i></div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="workspace" id="authSection">
+      <div class="section-heading"><div><div class="eyebrow">MEMBER ACCESS</div><h2>შედი შენს სამყაროში</h2></div><p>ჯერ არ გაქვს ანგარიში? დარეგისტრირდი უფასოდ.</p></div>
+      <div class="auth-card">
+        <div class="auth-tabs"><button class="tab active" id="loginTab">შესვლა</button><button class="tab" id="signupTab">რეგისტრაცია</button></div>
+        <form id="authForm">
+          <label for="email">ელფოსტა</label><input id="email" type="email" placeholder="შენი ელფოსტა" autocomplete="email" required>
+          <label for="password">პაროლი</label><input id="password" type="password" placeholder="მინიმუმ 6 სიმბოლო" minlength="6" autocomplete="current-password" required>
+          <div id="confirmWrap" class="hidden"><label for="confirmPassword">გაიმეორე პაროლი</label><input id="confirmPassword" type="password" placeholder="პაროლი კიდევ ერთხელ" minlength="6" autocomplete="new-password"></div>
+          <button id="submitBtn" class="button button-primary full" type="submit">შესვლა <span>→</span></button>
+          <p id="authMessage" class="message" role="status"></p>
+        </form>
+        <p class="auth-note">ანგარიშს თავად ქმნი. ელფოსტის დადასტურება შეიძლება საჭირო იყოს.</p>
+      </div>
+    </section>
+
+    <section class="library hidden" id="librarySection">
+      <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>ჩემი ბიბლიოთეკა</h2></div><span id="userEmail" class="user-pill"></span></div>
+      <div class="empty-library"><div class="empty-icon">▤</div><h3>ბიბლიოთეკა ჯერ ცარიელია</h3><p>აქ გამოჩნდება კომიქსები, რომელთა დამატებისა და გაზიარების უფლებაც გაქვს.</p></div>
+    </section>
+
+    <section class="features">
+      <article class="feature"><span class="feature-icon">01</span><h3>შენი ანგარიში</h3><p>თითოეულ მკითხველს საკუთარი შესვლა და პროფილი ექნება.</p></article>
+      <article class="feature"><span class="feature-icon">02</span><h3>მკითხველი</h3><p>მომავალში დაემატება გვერდების გადაფურცვლა და სრულეკრანიანი კითხვა.</p></article>
+      <article class="feature"><span class="feature-icon">03</span><h3>პირადი ბიბლიოთეკა</h3><p>კომიქსების ფაილები ცალკე დაცულ საცავში უნდა ინახებოდეს.</p></article>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>COMICVERSE <b>GE</b></span></a><span>შექმნილია კომიქსების მოყვარულებისთვის.</span></footer>
+</body>
+</html>
