@@ -52,7 +52,14 @@
     </section>
     <section class="library hidden" id="librarySection">
       <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>ჩემი ბიბლიოთეკა</h2></div><span id="userName" class="user-pill"></span></div>
-      <div class="empty-library"><div class="empty-icon">▤</div><h3>ბიბლიოთეკა ჯერ ცარიელია</h3><p>აქ გამოჩნდება შენთვის ხელმისაწვდომი კომიქსები.</p></div>
+      <div class="library-toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="comicSearch" type="search" placeholder="მოძებნე კომიქსი..." aria-label="მოძებნე კომიქსი"></div>
+        <select id="genreFilter" aria-label="ჟანრის ფილტრი"><option value="">ყველა ჟანრი</option></select>
+        <select id="sortFilter" aria-label="დალაგება"><option value="newest">უახლესი</option><option value="oldest">უძველესი</option><option value="title">სახელით</option></select>
+      </div>
+      <p id="libraryStatus" class="library-status" role="status">იტვირთება ბიბლიოთეკა...</p>
+      <div id="comicGrid" class="comic-grid"></div>
+      <div id="emptyLibrary" class="empty-library hidden"><div class="empty-icon">▤</div><h3>ბიბლიოთეკა ჯერ ცარიელია</h3><p>როგორც კი ადმინისტრატორი კომიქსს გამოაქვეყნებს, აქ გამოჩნდება.</p></div>
     </section>
     <section class="features">
       <article class="feature"><span class="feature-icon">01</span><h3>შენი ანგარიში</h3><p>თითოეულ მკითხველს საკუთარი სახელი და პაროლი ექნება.</p></article>
