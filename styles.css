@@ -17,3 +17,42 @@
 .comic-info p{font-size:10px;line-height:1.8;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:850px){.comic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.comic-cover{height:220px}}
 @media(max-width:600px){.library-toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.comic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.comic-cover{height:195px}.comic-info{padding:11px}}
+
+
+/* COMICVERSE GE — New Year edition */
+:root{--bg:#071321;--panel:#102236;--accent:#f4c76b;--pink:#e85b67;--muted:#a9bdcc;--line:rgba(220,239,255,.13)}
+body{background:radial-gradient(ellipse at 50% -15%,#1b4660 0%,#0a1c2d 42%,#071321 78%);background-attachment:fixed}
+body:before,body:after{content:"❄  ·   ✦     ❅       ·    ❄      ✧       ❄";position:fixed;left:0;right:0;top:0;height:100vh;pointer-events:none;z-index:0;color:#d9f0ff;opacity:.22;font-size:19px;letter-spacing:28px;line-height:90px;white-space:normal;overflow:hidden;text-shadow:0 0 12px #bce8ff}
+body:after{top:35px;left:38%;opacity:.13;transform:rotate(8deg);font-size:14px}
+.topbar,main,footer{position:relative;z-index:1}
+.brand-mark{background:linear-gradient(135deg,#f7d98d,#b83e4b);box-shadow:0 5px 22px #e7b95a44}
+.brand b{color:#f4c76b}
+.holiday-banner{width:min(1120px,calc(100% - 44px));margin:15px auto 0;padding:11px 16px;text-align:center;border:1px solid #e7c16a55;border-radius:999px;background:linear-gradient(90deg,#7c263333,#d6a74722,#7c263333);color:#f8d98f;font-size:11px;font-weight:800;letter-spacing:.06em;box-shadow:0 8px 30px #0002}
+.holiday-spark{color:#fff1c2;margin:0 10px}
+.hero{min-height:480px;padding-top:45px}
+.hero h1 em{background:linear-gradient(90deg,#f8dc91,#e8a64c,#e9787c);background-clip:text}
+.eyebrow{color:#f1c96e}
+.eyebrow span{background:#e85b67;box-shadow:0 0 12px #e85b67}
+.hero-points{color:#f3dfad}
+.orbit{border-color:#f1d28b30}
+.comic-tile{border-color:#f2d28c55;box-shadow:0 24px 70px #0009}
+.tile-back{background:linear-gradient(145deg,#24445b,#101d2c 65%)}
+.tile-front{background:linear-gradient(150deg,#bd414c,#7b2839 50%,#18354a)}
+.tile-star{color:#ffe5a0}
+.spark{color:#ffe8ad;text-shadow:0 0 15px #ffe8ad}
+.section-heading h2{color:#fff4d8}
+.auth-card,.comic-card,.feature{background:linear-gradient(145deg,#142b40ee,#0d1d2cee);border-color:#d6bd7b33}
+.auth-tabs{background:#091725}
+.tab.active{background:#27445a;color:#ffe5a4}
+.auth-card input,.search-wrap,.library-toolbar select{background:#091725;border-color:#345064}
+.auth-card input:focus{border-color:#f4c76b;box-shadow:0 0 0 3px #f4c76b22}
+.button-primary{background:linear-gradient(100deg,#a83243,#d59c42);box-shadow:0 8px 24px #b83e4b33}
+.user-pill{color:#ffe4a2;border-color:#f4c76b66}
+.genre-tag{background:#e9bd6322;color:#f7d98f}
+.comic-card:hover{border-color:#f4c76b99;box-shadow:0 16px 36px #0005}
+.comic-cover{background:linear-gradient(145deg,#27445b,#142338)}
+.feature-icon{color:#f4c76b}
+.library{padding-top:45px}
+.workspace{border-top-color:#d6bd7b33}
+footer{border-top-color:#d6bd7b33}
+@media(max-width:760px){.holiday-banner{width:calc(100% - 30px);font-size:9px}.hero{padding-top:32px}.hero-art{height:275px}}
