@@ -111,11 +111,6 @@
       .select("id, slug, title, description, genre, cover_path, created_at")
       .eq("is_published", true)
       .order("created_at", { ascending: false });
-    if (error) {
-      $("libraryStatus").textContent = "კომიქსების ჩატვირთვა ვერ მოხერხდა. სცადე მოგვიანებით.";
-      $("emptyLibrary").classList.add("hidden");
-      return;
-    }
     const uploadedSecretWars = {
       id: "secret-wars-ge",
       slug: "secret-wars-ge",
@@ -126,7 +121,8 @@
       created_at: "2026-12-30T00:00:00Z",
       reader_url: "https://nikusha447.github.io/comicverse-ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98/secret%20wars%20comic.html"
     };
-    allComics = [uploadedSecretWars, ...(data || [])];
+    allComics = [uploadedSecretWars, ...(error ? [] : (data || []))];
+    if (error) $("libraryStatus").textContent = "ნაჩვენებია ხელმისაწვდომი კომიქსი. დანარჩენი კოლექცია დროებით ვერ ჩაიტვირთა.";
     const genres = [...new Set(allComics.map(c => c.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ka"));
     const select = $("genreFilter");
     select.replaceChildren(new Option("ყველა ჟანრი", ""));
@@ -139,11 +135,10 @@
     $("librarySection").classList.remove("hidden");
     $("logoutBtn").classList.remove("hidden");
     $("userName").textContent = user.user_metadata?.username || "მკითხველი";
-    loadComics();
   };
   const showAuth = () => {
     $("authSection").classList.remove("hidden");
-    $("librarySection").classList.add("hidden");
+    $("librarySection").classList.remove("hidden");
     $("logoutBtn").classList.add("hidden");
   };
 
@@ -194,6 +189,7 @@
     supabase = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY);
     $("connectionLabel").innerHTML = "<i></i> ავტორიზაციის სერვერი დაკავშირებულია";
     $("connectionLabel").classList.add("ready");
+    loadComics();
     supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) showSession(data.session.user);
     });
