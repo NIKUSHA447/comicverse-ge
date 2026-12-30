@@ -1,6 +1,6 @@
-// Supabase-ის პროექტის შექმნის შემდეგ ჩასვი აქ Project URL და anon/public key.
-// ეს ორი მნიშვნელობა ბრაუზერში საჯაროა. არასოდეს ჩასვა service_role გასაღები ან პაროლი.
+// Supabase public client configuration for COMICVERSE GE.
+// The publishable key is intended for browser use. Never put a secret/service_role key here.
 window.COMICVERSE_CONFIG = {
-  SUPABASE_URL: "PASTE_SUPABASE_PROJECT_URL_HERE",
-  SUPABASE_ANON_KEY: "PASTE_SUPABASE_ANON_KEY_HERE"
+  SUPABASE_URL: "https://jhoikbgyyhuimqgntvip.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_iZIYft6uwcnu_9_5_S2eOg_1DKWrjlE"
 };
